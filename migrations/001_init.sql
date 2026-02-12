@@ -1,0 +1,14 @@
+-- +migrate Up
+CREATE TABLE IF NOT EXISTS users (
+    id BIGSERIAL PRIMARY KEY,
+    chat_id BIGINT UNIQUE NOT NULL,
+    username VARCHAR(255),
+    city VARCHAR(255),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_users_chat_id ON users(chat_id);
+
+-- +migrate Down
+DROP TABLE IF EXISTS users;
